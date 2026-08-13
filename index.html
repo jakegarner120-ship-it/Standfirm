@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stand Firm</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#15171a">
+
+<!-- iOS home screen support -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Stand Firm">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<!-- Android / general -->
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+
+<style>
+  :root{
+    --ink:#15171a;
+    --panel:#1f2225;
+    --panel-raised:#26292d;
+    --parchment:#eae2d0;
+    --parchment-dim:#a9a196;
+    --brass:#c2903f;
+    --brass-dim:#8f6b30;
+    --ember:#a8452e;
+    --ember-dim:#6e3222;
+    --steel:#5c6670;
+    --rule:#35383c;
+    --font-display: 'Arial Narrow', Arial, sans-serif;
+    --font-body: Georgia, 'Times New Roman', serif;
+    --font-mono: 'Courier New', Courier, monospace;
+  }
+  *{box-sizing:border-box;}
+  #root{
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:var(--font-body);
+    min-height:100vh;
+    padding:0 0 60px 0;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px;}
+
+  /* HERO */
+  .hero{
+    padding:34px 18px 22px 18px;
+    border-bottom:1px solid var(--rule);
+    text-align:center;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    letter-spacing:.28em;
+    font-size:11px;
+    color:var(--brass);
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .title{
+    font-family:var(--font-display);
+    font-weight:800;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    font-size:38px;
+    line-height:1.05;
+    margin:0 0 8px 0;
+    color:var(--parchment);
+  }
+  .subtitle{
+    font-size:14px;
+    color:var(--parchment-dim);
+    font-style:italic;
+    max-width:420px;
+    margin:0 auto;
+  }
+
+  /* ROUGH DAY BUTTON */
+  .rd-btn{
+    display:block;
+    width:100%;
+    margin:22px auto 0 auto;
+    max-width:420px;
+    background:var(--ember);
+    color:var(--parchment);
+    border:1px solid var(--ember-dim);
+    border-radius:3px;
+    padding:16px 20px;
+    font-family:var(--font-display);
+    font-size:17px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    font-weight:800;
+    cursor:pointer;
+    transition:transform .12s ease, background .12s ease;
+  }
+  .rd-btn:hover{background:#bb4f34;}
+  .rd-btn:active{transform:scale(0.98);}
+  .rd-sub{
+    text-align:center;
+    font-size:11px;
+    color:var(--steel);
+    margin-top:8px;
+    font-family:var(--font-mono);
+    letter-spacing:.05em;
+  }
+
+  /* SECTIONS */
+  .section{padding:26px 18px 4px 18px;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    border-bottom:1px solid var(--rule);
+    padding-bottom:10px;
+    margin-bottom:16px;
+  }
+  .section-num{
+    font-family:var(--font-mono);
+    color:var(--brass);
+    font-size:12px;
+  }
+  .section-title{
+    font-family:var(--font-display);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    font-size:20px;
+    font-weight:800;
+    color:var(--parchment);
+    margin:0;
+  }
+  .section-desc{
+    font-size:13px;
+    color:var(--parchment-dim);
+    margin:-8px 0 16px 0;
+    font-style:italic;
+  }
+
+  /* Identity cards */
+  .id-card{
+    background:var(--panel);
+    border-left:3px solid var(--brass);
+    border-radius:2px;
+    padding:14px 16px;
+    margin-bottom:10px;
+  }
+  .id-card .claim{
+    font-weight:700;
+    font-size:15px;
+    color:var(--parchment);
+    margin-bottom:3px;
+  }
+  .id-card .ref{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--brass);
+    letter-spacing:.04em;
+  }
+
+  /* Fight steps */
+  .fight-step{
+    display:flex;
+    gap:14px;
+    padding:12px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .fight-step:last-child{border-bottom:none;}
+  .fight-num{
+    font-family:var(--font-display);
+    font-size:22px;
+    font-weight:800;
+    color:var(--ember);
+    min-width:28px;
+  }
+  .fight-body .fight-title{
+    font-weight:700;
+    font-size:15px;
+    margin-bottom:2px;
+  }
+  .fight-body .fight-desc{
+    font-size:13.5px;
+    color:var(--parchment-dim);
+    line-height:1.45;
+  }
+
+  /* Standard */
+  .std-item{
+    padding:13px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .std-item:last-child{border-bottom:none;}
+  .std-line{
+    font-size:14.5px;
+    line-height:1.5;
+    color:var(--parchment);
+  }
+  .std-line b{color:var(--brass);}
+
+  /* Verses - accordion by category */
+  .cat-toggle{
+    width:100%;
+    text-align:left;
+    background:var(--panel);
+    border:1px solid var(--rule);
+    color:var(--parchment);
+    padding:13px 16px;
+    font-family:var(--font-display);
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    font-size:14px;
+    font-weight:700;
+    border-radius:2px;
+    margin-bottom:2px;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .cat-toggle .arrow{color:var(--brass); font-family:var(--font-mono);}
+  .cat-body{
+    display:none;
+    padding:4px 4px 16px 4px;
+  }
+  .cat-body.open{display:block;}
+  .verse{
+    padding:12px 4px;
+    border-bottom:1px dashed var(--rule);
+  }
+  .verse:last-child{border-bottom:none;}
+  .verse-text{
+    font-size:14.5px;
+    line-height:1.55;
+    color:var(--parchment);
+    font-style:italic;
+  }
+  .verse-ref{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--brass);
+    margin-top:5px;
+    letter-spacing:.03em;
+  }
+
+  /* Footer */
+  .footer{
+    padding:30px 18px 10px 18px;
+    text-align:center;
+    font-size:12px;
+    color:var(--steel);
+    border-top:1px solid var(--rule);
+    margin-top:20px;
+  }
+
+  /* MODAL - Rough Day Protocol */
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(10,11,12,0.94);
+    z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+  .modal{
+    width:100%;
+    max-width:460px;
+    background:var(--panel);
+    border:1px solid var(--brass-dim);
+    border-radius:4px;
+    padding:28px 24px 24px 24px;
+    position:relative;
+  }
+  .modal-close{
+    position:absolute;
+    top:14px;
+    right:16px;
+    background:none;
+    border:none;
+    color:var(--steel);
+    font-size:20px;
+    cursor:pointer;
+    line-height:1;
+  }
+  .progress{
+    display:flex;
+    gap:6px;
+    margin-bottom:22px;
+  }
+  .dot{
+    flex:1;
+    height:3px;
+    background:var(--rule);
+    border-radius:2px;
+  }
+  .dot.done{background:var(--brass);}
+  .step-eyebrow{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.2em;
+    color:var(--ember);
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .step-title{
+    font-family:var(--font-display);
+    font-size:24px;
+    text-transform:uppercase;
+    font-weight:800;
+    letter-spacing:.04em;
+    margin-bottom:14px;
+    color:var(--parchment);
+  }
+  .step-body{
+    font-size:14.5px;
+    line-height:1.6;
+    color:var(--parchment-dim);
+    margin-bottom:18px;
+  }
+  .step-box{
+    background:var(--panel-raised);
+    border-left:3px solid var(--brass);
+    padding:14px 16px;
+    margin-bottom:18px;
+  }
+  .step-box .claim{font-weight:700;color:var(--parchment);font-size:15px;}
+  .step-box .ref{font-family:var(--font-mono);font-size:11px;color:var(--brass);margin-top:4px;}
+  .breathe-circle{
+    width:110px;height:110px;
+    border-radius:50%;
+    border:2px solid var(--brass);
+    margin:6px auto 18px auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--brass);
+    animation:breathe 8s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{transform:scale(0.85);}
+    50%{transform:scale(1.05);}
+  }
+  .nav-row{display:flex; gap:10px; margin-top:6px;}
+  .nav-btn{
+    flex:1;
+    padding:13px;
+    border-radius:3px;
+    font-family:var(--font-display);
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    font-size:14px;
+    font-weight:800;
+    cursor:pointer;
+    border:1px solid var(--rule);
+    background:transparent;
+    color:var(--parchment-dim);
+  }
+  .nav-btn.primary{
+    background:var(--brass);
+    color:#1a1a1a;
+    border-color:var(--brass);
+  }
+  .cycle-btn{
+    background:none;
+    border:1px solid var(--rule);
+    color:var(--steel);
+    font-family:var(--font-mono);
+    font-size:11px;
+    padding:6px 10px;
+    border-radius:2px;
+    cursor:pointer;
+    margin-bottom:14px;
+  }
+  .close-note{
+    font-size:12px;
+    color:var(--steel);
+    text-align:center;
+    margin-top:16px;
+    line-height:1.5;
+  }
+
+  @media (max-width:420px){
+    .title{font-size:30px;}
+    .hero{padding:26px 16px 18px 16px;}
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+const IDENTITY = [
+  {claim:"I am forgiven — not condemned for what's behind me.", ref:"Romans 8:1"},
+  {claim:"I am a son of God, not defined by my last failure.", ref:"1 John 3:1"},
+  {claim:"I am accepted because of the cross, not my performance.", ref:"Ephesians 1:6-7"},
+  {claim:"I am being made complete in Christ — not in what I produce or prove.", ref:"Colossians 2:10"},
+  {claim:"I am free. Whatever had a grip on me lost its legal claim at the cross.", ref:"Galatians 5:1"},
+  {claim:"I am not carrying this alone — God's Spirit lives in me.", ref:"1 Corinthians 6:19"},
+  {claim:"I am chosen and called, not an accident or a spare part.", ref:"Ephesians 1:4"},
+  {claim:"I am secure. Nothing today can separate me from God's love.", ref:"Romans 8:38-39"},
+];
+
+const FIGHT_STEPS = [
+  {title:"Name it", desc:"Say specifically what the thought or lie actually is. Vague dread is powerful. A named thing is not."},
+  {title:"Test it", desc:"Does this line up with what God says is true about me — or does it just feel true right now, in this mood?"},
+  {title:"Refuse it", desc:"Out loud if you can. \u201CI reject that thought/lie in Jesus' name.\u201D This isn't magic words, it's you taking a stand."},
+  {title:"Replace it", desc:"Silence leaves a gap the lie will refill. Speak a truth from the Identity list in its place."},
+  {title:"Bring it to God", desc:"A short, honest prayer beats hours of stewing alone. He already knows — say it anyway."},
+];
+
+const STANDARD = [
+  {b:"Manhood is measured by responsibility taken", t:", not roles played or years lived."},
+  {b:"Integrity", t:" means being the same man in private that you are when someone's watching."},
+  {b:"Strength is for lifting others up", t:", not proving yourself to anyone."},
+  {b:"A hard season doesn't disqualify you", t:" — how you walk through it is what defines you."},
+  {b:"Lead where you already stand", t:" — provide, protect, show up for what's in front of you today, not some future version of your life."},
+];
+
+const VERSES = {
+  "Identity": [
+    {t:"So God created man in his own image, in the image of God created he him.", r:"Genesis 1:27"},
+    {t:"Ye are of God, little children, and have overcome them: because greater is he that is in you, than he that is in the world.", r:"1 John 4:4"},
+    {t:"For we are his workmanship, created in Christ Jesus unto good works.", r:"Ephesians 2:10"},
+  ],
+  "Strength": [
+    {t:"I can do all things through Christ which strengtheneth me.", r:"Philippians 4:13"},
+    {t:"The LORD is my strength and my shield; my heart trusted in him, and I am helped.", r:"Psalm 28:7"},
+    {t:"Be strong and of a good courage, fear not, nor be afraid of them: for the LORD thy God, he it is that doth go with thee.", r:"Deuteronomy 31:6"},
+  ],
+  "The Fight": [
+    {t:"For the weapons of our warfare are not carnal, but mighty through God to the pulling down of strong holds.", r:"2 Corinthians 10:4"},
+    {t:"Casting down imaginations, and every high thing that exalteth itself against the knowledge of God, and bringing into captivity every thought to the obedience of Christ.", r:"2 Corinthians 10:5"},
+    {t:"Submit yourselves therefore to God. Resist the devil, and he will flee from you.", r:"James 4:7"},
+  ],
+  "Endurance": [
+    {t:"Let us run with patience the race that is set before us.", r:"Hebrews 12:1"},
+    {t:"And let us not be weary in well doing: for in due season we shall reap, if we faint not.", r:"Galatians 6:9"},
+    {t:"Watch ye, stand fast in the faith, quit you like men, be strong.", r:"1 Corinthians 16:13"},
+  ],
+};
+
+function esc(s){
+  const d = document.createElement('div');
+  d.innerText = s;
+  return d.innerHTML;
+}
+
+function renderIdentitySection(){
+  let cards = IDENTITY.map(it => `
+    <div class="id-card">
+      <div class="claim">${esc(it.claim)}</div>
+      <div class="ref">${esc(it.ref)}</div>
+    </div>
+  `).join('');
+  return `
+    <div class="section">
+      <div class="section-head"><span class="section-num">01</span><h2 class="section-title">Identity</h2></div>
+      <p class="section-desc">Who you are doesn't move when your circumstances do.</p>
+      ${cards}
+    </div>
+  `;
+}
+
+function renderFightSection(){
+  let steps = FIGHT_STEPS.map((s,i) => `
+    <div class="fight-step">
+      <div class="fight-num">${i+1}</div>
+      <div class="fight-body">
+        <div class="fight-title">${esc(s.title)}</div>
+        <div class="fight-desc">${esc(s.desc)}</div>
+      </div>
+    </div>
+  `).join('');
+  return `
+    <div class="section">
+      <div class="section-head"><span class="section-num">02</span><h2 class="section-title">The Fight</h2></div>
+      <p class="section-desc">When a lie or a temptation has its hooks in — work this, in order.</p>
+      ${steps}
+    </div>
+  `;
+}
+
+function renderStandardSection(){
+  let items = STANDARD.map(s => `
+    <div class="std-item"><div class="std-line"><b>${esc(s.b)}</b>${esc(s.t)}</div></div>
+  `).join('');
+  return `
+    <div class="section">
+      <div class="section-head"><span class="section-num">03</span><h2 class="section-title">The Standard</h2></div>
+      <p class="section-desc">What you're actually building toward.</p>
+      ${items}
+    </div>
+  `;
+}
+
+function renderVersesSection(){
+  let cats = Object.keys(VERSES).map((cat,i) => {
+    let verses = VERSES[cat].map(v => `
+      <div class="verse">
+        <div class="verse-text">&ldquo;${esc(v.t)}&rdquo;</div>
+        <div class="verse-ref">${esc(v.r)}</div>
+      </div>
+    `).join('');
+    return `
+      <div>
+        <button class="cat-toggle" data-cat="${i}">
+          <span>${esc(cat)}</span><span class="arrow">+</span>
+        </button>
+        <div class="cat-body" id="cat-body-${i}">${verses}</div>
+      </div>
+    `;
+  }).join('');
+  return `
+    <div class="section">
+      <div class="section-head"><span class="section-num">04</span><h2 class="section-title">Anchor Verses</h2></div>
+      <p class="section-desc">Tap a category. KJV.</p>
+      ${cats}
+    </div>
+  `;
+}
+
+function wireVerseToggles(){
+  document.querySelectorAll('.cat-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-cat');
+      const body = document.getElementById('cat-body-' + id);
+      const arrow = btn.querySelector('.arrow');
+      const isOpen = body.classList.contains('open');
+      document.querySelectorAll('.cat-body').forEach(b => b.classList.remove('open'));
+      document.querySelectorAll('.cat-toggle .arrow').forEach(a => a.textContent = '+');
+      if(!isOpen){
+        body.classList.add('open');
+        arrow.textContent = '\u2212';
+      }
+    });
+  });
+}
+
+const allVerses = Object.values(VERSES).flat();
+let modalStep = 0;
+let modalIdIdx = Math.floor(Math.random()*IDENTITY.length);
+let modalVerseIdx = Math.floor(Math.random()*allVerses.length);
+const TOTAL_STEPS = 5;
+
+function renderModalStepContent(){
+  if(modalStep===0){
+    return `
+      <div class="step-eyebrow">Step 1 / 5</div>
+      <div class="step-title">Stop</div>
+      <div class="breathe-circle">breathe</div>
+      <div class="step-body">You don't have to fix this in the next five minutes. Whatever it is has been building — it doesn't need solving right this second. Just stop and let your shoulders drop.</div>
+    `;
+  }
+  if(modalStep===1){
+    return `
+      <div class="step-eyebrow">Step 2 / 5</div>
+      <div class="step-title">Name It</div>
+      <div class="step-body">Say — out loud or in your head — what's actually going on. Not the vague weight of it, the specific thing. What happened, what you're afraid of, what you're angry about, or what lie you're believing right now.</div>
+      <div class="step-box"><div class="claim">There's no input box here on purpose — say it to yourself, or to God. Naming it is the point, not typing it.</div></div>
+    `;
+  }
+  if(modalStep===2){
+    return `
+      <div class="step-eyebrow">Step 3 / 5</div>
+      <div class="step-title">Truth</div>
+      <div class="step-body">Whatever the lie is telling you right now, here's what's actually true:</div>
+      <div class="step-box">
+        <div class="claim">${esc(IDENTITY[modalIdIdx].claim)}</div>
+        <div class="ref">${esc(IDENTITY[modalIdIdx].ref)}</div>
+      </div>
+      <button class="cycle-btn" id="cycle-truth">Show another truth</button>
+    `;
+  }
+  if(modalStep===3){
+    return `
+      <div class="step-eyebrow">Step 4 / 5</div>
+      <div class="step-title">Anchor</div>
+      <div class="step-body">Hold onto this for a minute before you move on.</div>
+      <div class="step-box">
+        <div class="claim">&ldquo;${esc(allVerses[modalVerseIdx].t)}&rdquo;</div>
+        <div class="ref">${esc(allVerses[modalVerseIdx].r)}</div>
+      </div>
+      <button class="cycle-btn" id="cycle-verse">Show another verse</button>
+    `;
+  }
+  return `
+    <div class="step-eyebrow">Step 5 / 5</div>
+    <div class="step-title">One Small Act</div>
+    <div class="step-body">You don't need a plan for the whole problem. You need one true next step. Pick one:</div>
+    <div class="step-box"><div class="claim">Text or call someone — your mentor, a mate, someone from church. Don't carry this solo tonight.</div></div>
+    <div class="step-box"><div class="claim">Do the next physical thing on your list — even something small. Motion breaks the spiral.</div></div>
+    <div class="step-box"><div class="claim">Open the Issue Tracker and log it properly once you've settled — turn it into a step, not just a feeling.</div></div>
+    <div class="close-note">If this is heavy and recurring, that's worth an actual conversation with someone — not a sign you're failing at this.</div>
+  `;
+}
+
+function renderModal(){
+  let dots = '';
+  for(let i=0;i<TOTAL_STEPS;i++){
+    dots += `<div class="dot${i<=modalStep ? ' done':''}"></div>`;
+  }
+  const overlay = document.getElementById('rd-overlay');
+  overlay.innerHTML = `
+    <div class="modal">
+      <button class="modal-close" id="modal-close-btn">&times;</button>
+      <div class="progress">${dots}</div>
+      ${renderModalStepContent()}
+      <div class="nav-row">
+        ${modalStep>0 ? '<button class="nav-btn" id="modal-back">Back</button>' : ''}
+        ${modalStep<TOTAL_STEPS-1
+          ? '<button class="nav-btn primary" id="modal-next">Next</button>'
+          : '<button class="nav-btn primary" id="modal-done">Done</button>'}
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+  const backBtn = document.getElementById('modal-back');
+  if(backBtn) backBtn.addEventListener('click', () => { modalStep--; renderModal(); });
+  const nextBtn = document.getElementById('modal-next');
+  if(nextBtn) nextBtn.addEventListener('click', () => { modalStep++; renderModal(); });
+  const doneBtn = document.getElementById('modal-done');
+  if(doneBtn) doneBtn.addEventListener('click', closeModal);
+  const cycleTruth = document.getElementById('cycle-truth');
+  if(cycleTruth) cycleTruth.addEventListener('click', () => { modalIdIdx = (modalIdIdx+1)%IDENTITY.length; renderModal(); });
+  const cycleVerse = document.getElementById('cycle-verse');
+  if(cycleVerse) cycleVerse.addEventListener('click', () => { modalVerseIdx = (modalVerseIdx+1)%allVerses.length; renderModal(); });
+  overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(); });
+}
+
+function openModal(){
+  modalStep = 0;
+  modalIdIdx = Math.floor(Math.random()*IDENTITY.length);
+  modalVerseIdx = Math.floor(Math.random()*allVerses.length);
+  const overlay = document.getElementById('rd-overlay');
+  overlay.style.display = 'flex';
+  renderModal();
+}
+
+function closeModal(){
+  document.getElementById('rd-overlay').style.display = 'none';
+}
+
+function init(){
+  const root = document.getElementById('root');
+  root.innerHTML = `
+    <div class="hero">
+      <div class="eyebrow">Personal &middot; Field Manual</div>
+      <h1 class="title">Stand Firm</h1>
+      <p class="subtitle">Built from Cole and Anderson — for the days it's hard to stay a man of God on your own steam.</p>
+      <button class="rd-btn" id="rd-open-btn">Rough Day Protocol</button>
+      <div class="rd-sub">5 steps &middot; 3 minutes</div>
+    </div>
+    <div class="wrap">
+      ${renderIdentitySection()}
+      ${renderFightSection()}
+      ${renderStandardSection()}
+      ${renderVersesSection()}
+      <div class="footer">Watch ye, stand fast in the faith, quit you like men, be strong. &mdash; 1 Corinthians 16:13</div>
+    </div>
+    <div class="overlay" id="rd-overlay" style="display:none;"></div>
+  `;
+  document.getElementById('rd-open-btn').addEventListener('click', openModal);
+  wireVerseToggles();
+}
+
+init();
+</script>
+</body>
+</html>
